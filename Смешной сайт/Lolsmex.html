@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Смешная страница</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(45deg, #ff9999, #99ff99, #9999ff);
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .funny-title {
+            color: #ff00ff;
+            text-shadow: 3px 3px 0 #ffff00;
+            font-size: 3em;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .dancing-cat {
+            font-size: 5em;
+            animation: dance 1s infinite;
+        }
+        
+        @keyframes dance {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+        
+        .funny-button {
+            background-color: #00ffff;
+            border: 5px dotted red;
+            padding: 20px 40px;
+            font-size: 1.5em;
+            cursor: pointer;
+            border-radius: 50px;
+            margin: 20px;
+            transition: all 0.3s;
+        }
+        
+        .funny-button:hover {
+            transform: scale(1.2) rotate(360deg);
+            background-color: #ffff00;
+        }
+        
+        .secret-message {
+            display: none;
+            background-color: rgba(255,255,255,0.9);
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            max-width: 500px;
+            border: 3px dashed green;
+        }
+        
+        .spinning-text {
+            animation: spin 3s linear infinite;
+            display: inline-block;
+            font-size: 2em;
+            color: #ff0000;
+        }
+        
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="funny-title">🎪 ДОБРО ПОЖАЛОВАТЬ НА САМУЮ СМЕШНУЮ СТРАНИЦУ! 🎪</h1>
+    
+    <div class="dancing-cat">🐱💃🕺</div>
+    
+    <p style="font-size: 1.5em; color: #ff0000;">
+        <strong>ВНИМАНИЕ!</strong> Эта страница содержит 100% чистого юмора!
+    </p>
+    
+    <button class="funny-button" onclick="showSecretMessage()">
+        🚨 НАЖМИ МЕНЯ, ЕСЛИ СМЕЛЫЙ! 🚨
+    </button>
+    
+    <div id="secretMessage" class="secret-message">
+        <h2>🎉 ПОЗДРАВЛЯЮ! 🎉</h2>
+        <p>Вы обнаружили секретное сообщение!</p>
+        <p>Ваша награда: виртуальное печенье! 🍪</p>
+        <div class="spinning-text">ВКУСНО!</div>
+    </div>
+    
+    <div style="margin-top: 50px;">
+        <p style="font-size: 1.2em;">
+            <em>"Эта страница работает на 100% кофе и 0% серьезности"</em>
+        </p>
+    </div>
+
+    <script>
+        function showSecretMessage() {
+            const message = document.getElementById('secretMessage');
+            message.style.display = 'block';
+            
+            // Создаем случайные летающие эмодзи
+            for(let i = 0; i < 10; i++) {
+                createFlyingEmoji();
+            }
+            
+            // Воспроизводим смешной звук (если доступен)
+            playFunnySound();
+        }
+        
+        function createFlyingEmoji() {
+            const emojis = ['🎈', '🎉', '🍕', '🐔', '👾', '🌈', '🚀'];
+            const emoji = document.createElement('div');
+            emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.position = 'fixed';
+            emoji.style.fontSize = '2em';
+            emoji.style.left = Math.random() * window.innerWidth + 'px';
+            emoji.style.top = Math.random() * window.innerHeight + 'px';
+            emoji.style.animation = `fly ${Math.random() * 3 + 2}s linear`;
+            document.body.appendChild(emoji);
+            
+            setTimeout(() => emoji.remove(), 3000);
+        }
+        
+        function playFunnySound() {
+            // Простая звуковая симуляция
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 300 + Math.random() * 500;
+            gainNode.gain.value = 0.1;
+            
+            oscillator.start();
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1);
+            oscillator.stop(audioContext.currentTime + 1);
+        }
+        
+        // Добавляем стили для летающих эмодзи
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fly {
+                0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+                100% { transform: translate(${Math.random() * 200 - 100}px, ${Math.random() * 200 - 100}px) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
